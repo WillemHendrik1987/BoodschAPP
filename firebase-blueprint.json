@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Household Member",
+      "description": "A member of the household",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Member name" },
+        "avatar": { "type": "string", "description": "Avatar data URL" }
+      },
+      "required": ["name"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A product in the household",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product name" },
+        "emoji": { "type": "string", "description": "Emoji" },
+        "status": { "type": "string", "description": "AVAILABLE or EMPTY" },
+        "category": { "type": "string", "description": "Category" }
+      },
+      "required": ["name", "status", "category"]
+    }
+  },
+  "firestore": {
+    "households/{householdId}/members/{memberId}": {
+      "schema": "Member",
+      "description": "Members subcollection"
+    },
+    "households/{householdId}/products/{productId}": {
+      "schema": "Product",
+      "description": "Products subcollection"
+    }
+  }
+}
